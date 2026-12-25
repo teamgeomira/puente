@@ -15,6 +15,9 @@ const A = {
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-a]'); if (b) A[b.dataset.a]?.(b.dataset.id, b); });
 addEventListener('hashchange', pinta); addEventListener('pinta', pinta);
 carga().then(pinta).catch((e) => { console.error(e); document.querySelector('#pag').innerHTML = '<div class="ancho pila carga"><h2>No se pudo cargar</h2><p>Revisa la conexión y vuelve a intentarlo.</p><button class="pri" onclick="location.reload()">Reintentar</button></div>'; });
+// Puente estuvo primero en /cantiere/puente/: los audios que ya se bajaron allí pasan a la dirección nueva.
+async function mudanza() { try { const c = await caches.open('puente-audio'), v = location.origin + '/cantiere/puente/', n = new URL('.', location.href).href; if (n === v) return; for (const r of await c.keys()) if (r.url.startsWith(v)) { const u = n + r.url.slice(v.length); if (!await c.match(u)) { const x = await c.match(r); if (x) await c.put(u, x); } await c.delete(r); } } catch { /* sin almacén */ } }
+setTimeout(mudanza, 5000);
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.search.includes('sw=1'))) {
   const habia = !!navigator.serviceWorker.controller, lista = (w) => aviso('Hay una versión nueva de Puente.', 'Actualizar', () => w.postMessage('ya'));
   navigator.serviceWorker.addEventListener('controllerchange', () => { if (habia) location.reload(); });

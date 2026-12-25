@@ -1,6 +1,6 @@
 # Puente: material para seguir ampliándola
 
-La app publicada está en la rama `gh-pages`. Aquí está todo lo que hace falta para cambiarla: textos, programas y pruebas. Los audios no están; se vuelven a grabar con los programas de `voz/` y `fon/`.
+La app está en https://teamgeomira.github.io/puente/ y se publica desde la rama `gh-pages` de este proyecto. Aquí, en `main`, está todo lo que hace falta para cambiarla: textos, programas y pruebas. Los audios no están; se vuelven a grabar con los programas de `voz/` y `fon/`.
 
 ## Qué hay
 
@@ -12,6 +12,7 @@ La app publicada está en la rama `gh-pages`. Aquí está todo lo que hace falta
 | `pruebas/` | Un robot que usa la app como una persona y avisa de fallos. |
 | `fon/` | Control de la pronunciación sueca: cómo hay que escribirle cada palabra a la voz (`res.py`), pronunciación de referencia (`canon.py`) y medida de cada audio (`mide.sh`). |
 | `voz/` | Funciones comunes de las voces. |
+| `mudanza/` | La redirección que quedó en la primera dirección, `/cantiere/puente/`. |
 
 ## Cambiar palabras o textos
 
